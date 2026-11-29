@@ -64,12 +64,15 @@ h1 {
 }
 .check {
   flex: none;
-  width: 28px; height: 28px;
-  border: 2px solid var(--muted);
+  width: 20px; height: 20px;
+  border: 1px solid var(--muted);
   border-radius: 50%;
   display: grid; place-items: center;
 }
-.check svg { width: 16px; height: 16px; stroke: var(--bg); stroke-width: 3; fill: none; opacity: 0; }
+/* Кружок маленький, но зона нажатия пальцем остаётся ~44px. */
+.check { position: relative; }
+.check::before { content: ""; position: absolute; inset: -12px; }
+.check svg { width: 12px; height: 12px; stroke: var(--bg); stroke-width: 3; fill: none; opacity: 0; }
 .item.done .check { background: var(--done); border-color: var(--done); }
 .item.done .check svg { opacity: 1; }
 .body {
