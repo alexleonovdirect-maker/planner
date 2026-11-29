@@ -43,6 +43,24 @@ h1 {
   align-items: center;
   gap: 16px;
   min-height: 64px;
+  position: relative;
+  background: var(--bg);
+  /* Долгое нажатие перетаскивает дело, а не выделяет текст и не открывает меню. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.item.dragging {
+  z-index: 10;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  cursor: grabbing;
+}
+.item.dragging .body { border-bottom-color: transparent; }
+.sorting, .sorting * { cursor: grabbing !important; }
+.title[contenteditable="true"], .title[contenteditable="plaintext-only"] {
+  -webkit-user-select: text;
+  user-select: text;
 }
 .check {
   flex: none;
