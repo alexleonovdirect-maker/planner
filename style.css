@@ -52,6 +52,9 @@ h1 {
 }
 .item.dragging {
   z-index: 10;
+  /* Поднятая карточка шире строки, чтобы кружок помещался с запасом; содержимое не сдвигается. */
+  margin: 0 -14px;
+  padding: 0 14px;
   border-radius: 12px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
   cursor: grabbing;

@@ -1,5 +1,5 @@
 // Кэш для работы без интернета. При изменении файлов увеличьте версию.
-const CACHE = 'planner-v11';
+const CACHE = 'planner-v12';
 const FILES = [
   './',
   'index.html',
