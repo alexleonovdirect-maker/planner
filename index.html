@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Планировщик</title>
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Планировщик">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="screen">
+    <header>
+      <h1>мои дела</h1>
+      <p class="counter" id="counter"></p>
+    </header>
+
+    <ul class="list" id="list"></ul>
+    <p class="empty" id="empty">дел нет — добавьте первое ниже</p>
+
+    <form class="add" id="add-form" autocomplete="off">
+      <input id="add-input" type="text" placeholder="добавить дело" enterkeyhint="done" maxlength="300">
+      <button type="submit" aria-label="Добавить">+</button>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+:root {
+  --bg: #faf9f6;
+  --text: #111111;
+  --muted: #8b8a85;
+  --line: #e7e5df;
+  --surface: #f0eee9;
+  --done: #b5b3ad;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Courier New", Courier, monospace;
+  /* У Courier New есть только обычное и жирное начертание — слегка утолщаем обводкой. */
+  -webkit-text-stroke: 0.4px currentColor;
+  font-size: 18px;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+
+.screen {
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100%;
+  padding: calc(env(safe-area-inset-top) + 40px) 24px calc(env(safe-area-inset-bottom) + 110px);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(36px, 11vw, 56px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.counter { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+
+.list { list-style: none; margin: 28px 0 0; padding: 0; }
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+}
+.check {
+  flex: none;
+  width: 28px; height: 28px;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+  display: grid; place-items: center;
+}
+.check svg { width: 16px; height: 16px; stroke: var(--bg); stroke-width: 3; fill: none; opacity: 0; }
+.item.done .check { background: var(--done); border-color: var(--done); }
+.item.done .check svg { opacity: 1; }
+.body {
+  flex: 1;
+  display: flex; align-items: center; gap: 8px;
+  align-self: stretch;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  min-width: 0;
+}
+.title { flex: 1; overflow-wrap: anywhere; line-height: 1.35; }
+.item.done .title { color: var(--done); text-decoration: line-through; }
+.delete {
+  flex: none;
+  width: 36px; height: 36px;
+  color: var(--muted);
+  font-size: 22px;
+  border-radius: 50%;
+}
+.delete:hover, .delete:focus-visible { background: var(--surface); color: var(--text); }
+
+.empty { color: var(--muted); font-size: 15px; margin-top: 28px; }
+
+.add {
+  position: fixed;
+  left: 0; right: 0;
+  bottom: 0;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 24px calc(env(safe-area-inset-bottom) + 14px);
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.add input {
+  flex: 1; min-width: 0;
+  border: 0; outline: 0; background: transparent;
+  padding: 12px 0;
+}
+.add input::placeholder { color: var(--muted); }
+.add button {
+  flex: none;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--text); color: var(--bg);
+  font-size: 26px; line-height: 1;
+}
