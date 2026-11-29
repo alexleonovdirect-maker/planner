@@ -62,7 +62,7 @@ h1 {
   padding: 14px 0;
   min-width: 0;
 }
-.title { flex: 1; overflow-wrap: anywhere; line-height: 1.35; }
+.title { flex: 1; overflow-wrap: anywhere; line-height: 1.35; outline: none; cursor: text; min-height: 1.35em; }
 .item.done .title { color: var(--done); text-decoration: line-through; }
 .delete {
   flex: none;

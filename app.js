@@ -44,6 +44,13 @@ function render() {
     const title = document.createElement('span');
     title.className = 'title';
     title.textContent = t.title;
+    // Нажатие на текст ставит курсор — дело можно отредактировать.
+    title.contentEditable = 'plaintext-only';
+    if (title.contentEditable !== 'plaintext-only') title.contentEditable = 'true';
+    title.spellcheck = false;
+    title.setAttribute('enterkeyhint', 'done');
+    title.setAttribute('role', 'textbox');
+    title.setAttribute('aria-label', 'Текст дела');
     const del = document.createElement('button');
     del.className = 'delete';
     del.dataset.action = 'delete';
@@ -79,6 +86,34 @@ list.addEventListener('click', (e) => {
     tasks = tasks.filter((t) => t.id !== id);
   }
   save(); render();
+});
+
+// Редактирование: Enter или уход с поля сохраняет, Esc отменяет.
+// Список при сохранении не перерисовываем, чтобы не потерять нажатие на другую кнопку.
+list.addEventListener('keydown', (e) => {
+  if (!e.target.classList.contains('title')) return;
+  if (e.key === 'Enter' && !e.isComposing) {
+    e.preventDefault();
+    e.target.blur();
+  } else if (e.key === 'Escape') {
+    const t = tasks.find((x) => x.id === e.target.closest('.item').dataset.id);
+    if (t) e.target.textContent = t.title;
+    e.target.blur();
+  }
+});
+
+list.addEventListener('focusout', (e) => {
+  if (!e.target.classList.contains('title')) return;
+  const id = e.target.closest('.item').dataset.id;
+  const t = tasks.find((x) => x.id === id);
+  if (!t) return;
+  const text = e.target.textContent.replace(/\s+/g, ' ').trim().slice(0, 300);
+  if (text && text !== t.title) {
+    t.title = text;
+    save();
+  }
+  // Пустой текст не сохраняем — возвращаем прежний; удалять дело можно крестиком.
+  e.target.textContent = t.title;
 });
 
 render();
