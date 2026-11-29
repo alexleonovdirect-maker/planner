@@ -1,5 +1,5 @@
 // Кэш для работы без интернета. При изменении файлов увеличьте версию.
-const CACHE = 'planner-v12';
+const CACHE = 'planner-v13';
 const FILES = [
   './',
   'index.html',
@@ -26,8 +26,12 @@ self.addEventListener('activate', (e) => {
 // Сначала сеть (чтобы обновления приходили сразу), при её отсутствии — кэш.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
+  // GitHub Pages разрешает браузеру 10 минут не перепроверять файлы (max-age=600),
+  // из-за этого обновления доходили с задержкой. no-cache — всегда сверяться с сайтом.
   e.respondWith(
-    fetch(e.request)
+    fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' })
       .then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(e.request, copy));
